@@ -1,0 +1,1 @@
+This is a (as accurate as possible) recreation of the original FRUIT wiki, courtesy of the WayBack machine.
