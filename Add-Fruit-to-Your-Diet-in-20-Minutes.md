@@ -5,12 +5,13 @@ OK. Now we've done a simple example. However, life is not quite easy... Relax, h
 ## Prerequisite
 Follow instructions at [[Installation Guide|Installation-Guide]] from step 2.
 
-Fruit Samples
+## Fruit Samples
 OK. Let's do one example that fully explore FRUIT features...
 
-1. You have 2 test files in the directory: calculator_test.f90 file, and module_b_test.f90.
-calculator_test.f90:
+#### 1. You have 2 test files in the directory: `calculator_test.f90` file, and `module_b_test.f90`.
+`calculator_test.f90`:
 
+```fortran
 module calculator_test
   use fruit
 contains
@@ -50,8 +51,11 @@ contains
   end subroutine test_calculator_should_remember_previous_calculation_results
 
 end module calculator_test
-module_b_test.f90 :
+```
 
+`module_b_test.f90` :
+
+```fortran
 module module_b_test
 contains
   subroutine test_another_module_module_can_be_in_other_directories
@@ -65,8 +69,11 @@ contains
     call assertEquals (4, result)
   end subroutine test_another_module_module_can_be_in_other_directories
 end module module_b_test
-2. Modify rakefile if necessary:
+```
 
+#### 2. Modify `rakefile` if necessary:
+
+```ruby
 require 'rubygems'
 require 'fruit_processor'
 
@@ -93,15 +100,19 @@ end
 
 load "#{FruitProcessor.new.base_dir}/rake_base.rb"
 include RakeBase
-Note:
+```
+
+**Note:**
 1) You don't need to specify newly added FORTRAN modules in the rakefile, unless you want to specify the specific build order
 2) By include the RakeBase at the end of the file, you include all the default build targets specified in the <fruit>/rake_base.rb file
 
-3. Use fruit processor to generate fruit_basket_gen.f90 file. It contains all the testing modules and methods in the current directory.
+#### 3. Use fruit processor to generate `fruit_basket_gen.f90` file. It contains all the testing modules and methods in the current directory.
 
-prj/fruit/sample/test > rake gen
-It will generate fruit_basket.f90:
+`prj/fruit/sample/test > rake gen`
 
+It will generate `fruit_basket.f90`:
+
+```fortran
 module fruit_basket_gen
   use fruit
 contains
@@ -156,8 +167,11 @@ contains
   end subroutine fruit_basket
 
 end module fruit_basket_gen
-4. Fruit processor will also generate another driver file fruit_driver_gen.f90 , where the main program is.
+```
 
+#### 4. Fruit processor will also generate another driver file `fruit_driver_gen.f90`, where the main program is.
+
+```fortran
 program fruit_driver_gen
   use fruit
   use fruit_basket_gen
@@ -165,10 +179,12 @@ program fruit_driver_gen
   call fruit_basket
   call fruit_summary
 end program fruit_driver_gen
+```
 This is the main program that will run all tests in the fruit baskets. It is recommended to have one driver program per project.
 
-5. Now build (assume you have built the fruit library by issuing rake at the project directory, see Installation Guide )
+#### 5. Now build (assume you have built the fruit library by issuing rake at the project directory, see [[Installation Guide|Installation-Guide]])
 
+```
 fruit/sample >ls
 CVS  rakefile  src  test
 fruit/sample >rake
@@ -224,8 +240,11 @@ Successful rate:    75.00%
  Successful cases   / total cases   : [            1 /           2  ]
    -- end of FRUIT summary
 fruit/sample >
-You will see all .o files, and program files are generated in test directory:
+```
 
+You will see all `.o` files, and program files are generated in test directory:
+
+```
 groucho: /users/chena/workspace/sourceforge_fruit/sample/test >ls -ltr
 total 504
 -rwxrwxrwx  1 chena softeng    343 2008-01-10 17:36 module_b_test.f90
@@ -240,8 +259,10 @@ drwxrwxrwx  2 chena softeng   4096 2008-01-16 15:40 CVS
 -rwxrwxrwx  1 chena softeng   5272 2008-01-18 12:26 fruit_basket_gen.o
 -rwxrwxrwx  1 chena softeng    988 2008-01-18 12:26 fruit_driver_gen.o
 -rwxrwxrwx  1 chena softeng 459999 2008-01-18 12:26 calculator_fruit_driver
+```
 All the library files, and mod files are in the <fruit>/build directory:
 
+```
 groucho: /users/chena/workspace/sourceforge_fruit >ls -l build
 total 132
 lrwxrwxrwx  1 chena softeng    76 2008-01-18 12:26 calculator_fruit_driver -> /users/chena/workspace/sourceforge_fruit/sample/test/calculator_fruit_driver
@@ -260,8 +281,10 @@ lrwxrwxrwx  1 chena softeng    55 2008-01-18 12:13 libfruit.a -> /users/chena/wo
 lrwxrwxrwx  1 chena softeng    48 2008-01-18 12:24 sample -> /users/chena/workspace/sourceforge_fruit/sample/
 lrwxrwxrwx  1 chena softeng    41 2008-01-18 12:13 sourceforge_fruit -> /users/chena/workspace/sourceforge_fruit/
 groucho: /users/chena/workspace/sourceforge_fruit >
-6. Other rake targets:
+```
+#### 6. Other rake targets:
 
+```ruby
 # clean all .o and generated file
 rake clean
 # more thorough clean
@@ -272,6 +295,7 @@ rake spec
 rake gen
 # build everything and deploy
 rake
-7. Just generate fruit basket and drivers
+```
+#### 7. Just generate fruit basket and drivers
 
-fruit/bin >./fruit_process.rb /users/chena/workspace/sourceforge_fruit/sample/test/
+`fruit/bin >./fruit_process.rb /users/chena/workspace/sourceforge_fruit/sample/test/`
